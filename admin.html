@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAN CHL VPN | Admin Panel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070b14;color:white;font-family:Arial,sans-serif}
+header{background:#101827;padding:20px;border-bottom:1px solid #123b70}
+h1{color:#168cff;margin:0;font-size:23px}
+header p{color:#91a6c3;margin:7px 0 0}
+main{padding:20px;max-width:1000px;margin:auto}
+h2{color:#299aff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#101827;border:1px solid #17365b;border-radius:12px;padding:17px}
+.card small{color:#9aacc5}
+.card strong{display:block;font-size:25px;margin-top:10px;color:#299aff}
+section{margin-top:25px}
+input,select{width:100%;padding:13px;background:#080f1c;color:white;border:1px solid #245080;border-radius:8px;margin:8px 0}
+button{background:#087bdf;color:white;border:0;border-radius:8px;padding:13px 18px;font-weight:bold;margin:5px 0;cursor:pointer}
+button.secondary{background:#26364d}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:12px 7px;border-bottom:1px solid #25354c;text-align:left}
+.notice{color:#a9bdd8;font-size:13px;line-height:1.5}
+#login{max-width:400px;margin:70px auto;padding:22px}
+#dashboard{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>SAN CHL VPN</h1>
+<p>Administrator Control Panel</p>
+</header>
+
+<div id="login" class="card">
+<h2>Admin Login</h2>
+<p class="notice">Demo interface. Real authentication must be configured before public use.</p>
+<input id="username" placeholder="Admin username">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+<p id="error" class="notice"></p>
+</div>
+
+<main id="dashboard">
+<h2>Dashboard Overview</h2>
+<div class="grid">
+<div class="card"><small>Total Users</small><strong id="users">0</strong></div>
+<div class="card"><small>VPN Servers</small><strong id="servers">0</strong></div>
+<div class="card"><small>Active Connections</small><strong>0</strong></div>
+<div class="card"><small>System Status</small><strong>DEMO</strong></div>
+</div>
+
+<section>
+<h2>User Management</h2>
+<input id="newUser" placeholder="Enter username">
+<button onclick="addUser()">ADD USER</button>
+<div id="userList"></div>
+</section>
+
+<section>
+<h2>Server Management</h2>
+<input id="serverName" placeholder="Server name">
+<input id="serverLocation" placeholder="Server location">
+<button onclick="addServer()">ADD SERVER</button>
+<div id="serverList"></div>
+</section>
+
+<section>
+<h2>Admin Information</h2>
+<p class="notice">This is a front-end prototype. User data is stored only in this browser. No real VPN connections or server controls are active yet.</p>
+<button class="secondary" onclick="logout()">LOG OUT</button>
+</section>
+</main>
+
+<script>
+let userData=[];
+let serverData=[];
+
+function login(){
+if(document.getElementById('username').value==='admin' &&
+document.getElementById('password').value==='admin123'){
+document.getElementById('login').style.display='none';
+document.getElementById('dashboard').style.display='block';
+}else{
+document.getElementById('error').textContent='Invalid demo login.';
+}
+}
+function addUser(){
+let v=document.getElementById('newUser').value.trim();
+if(!v)return;
+userData.push(v);
+document.getElementById('newUser').value='';
+render();
+}
+function addServer(){
+let n=document.getElementById('serverName').value.trim();
+let l=document.getElementById('serverLocation').value.trim();
+if(!n||!l)return;
+serverData.push(n+' - '+l);
+document.getElementById('serverName').value='';
+document.getElementById('serverLocation').value='';
+render();
+}
+function render(){
+document.getElementById('users').textContent=userData.length;
+document.getElementById('servers').textContent=serverData.length;
+document.getElementById('userList').innerHTML='<p>'+userData.map(x=>escapeHTML(x)).join('<br>')+'</p>';
+document.getElementById('serverList').innerHTML='<p>'+serverData.map(x=>escapeHTML(x)).join('<br>')+'</p>';
+}
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function logout(){
+document.getElementById('dashboard').style.display='none';
+document.getElementById('login').style.display='block';
+}
+</script>
+</body>
+</html>
