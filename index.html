@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAN CHL VPN</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background: #050912;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+header {
+  padding: 25px;
+  text-align: center;
+  color: #00aaff;
+  font-size: 27px;
+  font-weight: bold;
+}
+.container {
+  padding: 25px;
+  text-align: center;
+}
+.status {
+  margin: 35px auto;
+  border: 2px solid #008cff;
+  border-radius: 50%;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-shadow: 0 0 30px #0066ff55;
+}
+.status strong {
+  font-size: 23px;
+  color: #00aaff;
+}
+.status span {
+  margin-top: 8px;
+  color: #aaa;
+}
+button {
+  background: #008cff;
+  border: none;
+  padding: 16px 45px;
+  color: white;
+  font-size: 18px;
+  border-radius: 12px;
+  margin-top: 25px;
+}
+.panel {
+  background: #101b2d;
+  margin-top: 35px;
+  padding: 22px;
+  border-radius: 15px;
+  text-align: left;
+}
+.panel p {
+  margin: 13px 0;
+  color: #ccc;
+}
+</style>
+</head>
+<body>
+<header>SAN CHL VPN</header>
+<div class="container">
+  <h2>Secure Your Connection</h2>
+  <div class="status">
+    <strong>DISCONNECTED</strong>
+    <span>Ready to connect</span>
+  </div>
+  <button onclick="alert('VPN server configuration required')">
+    CONNECT
+  </button>
+  <div class="panel">
+    <h3>Connection Information</h3>
+    <p>Status: Disconnected</p>
+    <p>Server: Not selected</p>
+    <p>Security: Awaiting configuration</p>
+  </div>
+</div>
+</body>
+</html>
